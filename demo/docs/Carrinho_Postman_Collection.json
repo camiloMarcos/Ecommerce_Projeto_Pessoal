@@ -1,0 +1,157 @@
+{
+  "info": {
+    "_postman_id": "carrinho-ecommerce",
+    "name": "🛒 Sistema de Carrinho - Ecommerce",
+    "description": "Exemplos de chamadas HTTP para testar os métodos específicos do carrinho",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "1️⃣ ADICIONAR ITEM AO CARRINHO",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"idProduto\": 5,\n  \"quantidade\": 2\n}"
+        },
+        "url": {
+          "raw": "http://localhost:8080/carrinhos/1/adicionar-item",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8080",
+          "path": ["carrinhos", "1", "adicionar-item"]
+        },
+        "description": "Adiciona um item ao carrinho. Se o produto já existe, aumenta a quantidade. Se é novo, cria um novo item."
+      }
+    },
+    {
+      "name": "2️⃣ AUMENTAR QUANTIDADE DE ITEM",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"quantidade\": 3\n}"
+        },
+        "url": {
+          "raw": "http://localhost:8080/carrinhos/1/aumentar-item/5",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8080",
+          "path": ["carrinhos", "1", "aumentar-item", "5"]
+        },
+        "description": "Aumenta a quantidade de um item específico do carrinho. Exemplo: se tinha 2, agora terá 5 (2+3)."
+      }
+    },
+    {
+      "name": "3️⃣ DIMINUIR QUANTIDADE DE ITEM",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"quantidade\": 1\n}"
+        },
+        "url": {
+          "raw": "http://localhost:8080/carrinhos/1/diminuir-item/5",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8080",
+          "path": ["carrinhos", "1", "diminuir-item", "5"]
+        },
+        "description": "Diminui a quantidade de um item. Se a quantidade chegar a 0, o item é removido automaticamente."
+      }
+    },
+    {
+      "name": "4️⃣ REMOVER ITEM DO CARRINHO",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8080/carrinhos/1/remover-item/5",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8080",
+          "path": ["carrinhos", "1", "remover-item", "5"]
+        },
+        "description": "Remove completamente um item do carrinho, independente da quantidade."
+      }
+    },
+    {
+      "name": "5️⃣ LIMPAR CARRINHO",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8080/carrinhos/1/limpar",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8080",
+          "path": ["carrinhos", "1", "limpar"]
+        },
+        "description": "Remove TODOS os itens do carrinho de uma vez."
+      }
+    },
+    {
+      "name": "6️⃣ OBTER INFORMAÇÕES DO CARRINHO",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8080/carrinhos/1/info",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8080",
+          "path": ["carrinhos", "1", "info"]
+        },
+        "description": "Retorna informações do carrinho: quantidade de itens diferentes, valor total e lista de itens."
+      }
+    },
+    {
+      "name": "7️⃣ BUSCAR CARRINHO POR ID",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8080/carrinhos/1",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8080",
+          "path": ["carrinhos", "1"]
+        },
+        "description": "Busca um carrinho específico pelo ID."
+      }
+    },
+    {
+      "name": "8️⃣ LISTAR TODOS OS CARRINHOS",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8080/carrinhos",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8080",
+          "path": ["carrinhos"]
+        },
+        "description": "Lista todos os carrinhos cadastrados no sistema."
+      }
+    }
+  ]
+}

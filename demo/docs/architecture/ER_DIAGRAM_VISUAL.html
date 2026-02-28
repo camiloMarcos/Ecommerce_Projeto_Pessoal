@@ -1,0 +1,665 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Arquitetura E-Commerce NutriiFormulas - Diagrama ER</title>
+    <script src="https://cdn.jsdelivr.net/npm/mermaid/dist/mermaid.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+            color: #333;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 40px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 2.5em;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            font-size: 1.1em;
+            opacity: 0.95;
+            margin-bottom: 5px;
+        }
+
+        .header .version {
+            font-size: 0.9em;
+            opacity: 0.8;
+            margin-top: 15px;
+        }
+
+        .content {
+            padding: 40px;
+        }
+
+        .info-section {
+            margin-bottom: 30px;
+            padding: 20px;
+            background: #f8f9fa;
+            border-left: 4px solid #667eea;
+            border-radius: 6px;
+        }
+
+        .info-section h2 {
+            color: #667eea;
+            margin-bottom: 10px;
+            font-size: 1.3em;
+        }
+
+        .info-section p {
+            color: #555;
+            line-height: 1.6;
+        }
+
+        .diagram-container {
+            background: white;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            padding: 30px;
+            margin: 30px 0;
+            overflow-x: auto;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .mermaid {
+            display: flex;
+            justify-content: center;
+            min-height: 600px;
+        }
+
+        .controls {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 0.95em;
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary {
+            background: #667eea;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #5568d3;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn-secondary {
+            background: #f0f0f0;
+            color: #333;
+            border: 1px solid #ddd;
+        }
+
+        .btn-secondary:hover {
+            background: #e8e8e8;
+            transform: translateY(-2px);
+        }
+
+        .legend {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 15px;
+            margin: 30px 0;
+        }
+
+        .legend-item {
+            padding: 15px;
+            background: #f8f9fa;
+            border-radius: 6px;
+            border-left: 4px solid #667eea;
+        }
+
+        .legend-item strong {
+            color: #667eea;
+            font-size: 1.05em;
+        }
+
+        .legend-item p {
+            color: #666;
+            font-size: 0.9em;
+            margin-top: 5px;
+        }
+
+        .entities-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+            margin: 30px 0;
+        }
+
+        .entity-card {
+            background: white;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            padding: 20px;
+            transition: all 0.3s ease;
+        }
+
+        .entity-card:hover {
+            border-color: #667eea;
+            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.2);
+            transform: translateY(-4px);
+        }
+
+        .entity-card h3 {
+            color: #667eea;
+            margin-bottom: 10px;
+            font-size: 1.2em;
+        }
+
+        .entity-card p {
+            color: #666;
+            font-size: 0.9em;
+            line-height: 1.6;
+        }
+
+        .endpoints {
+            background: #f8f9fa;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+
+        .endpoints h3 {
+            color: #667eea;
+            margin-bottom: 15px;
+        }
+
+        .endpoint-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 10px;
+        }
+
+        .endpoint-item {
+            background: white;
+            padding: 10px 15px;
+            border-radius: 4px;
+            border-left: 3px solid #667eea;
+            font-family: 'Courier New', monospace;
+            font-size: 0.85em;
+            color: #333;
+        }
+
+        .footer {
+            background: #f0f0f0;
+            padding: 20px 40px;
+            text-align: center;
+            color: #666;
+            font-size: 0.9em;
+            border-top: 1px solid #ddd;
+        }
+
+        .download-section {
+            background: #e3f2fd;
+            border: 1px solid #90caf9;
+            border-radius: 6px;
+            padding: 20px;
+            margin: 20px 0;
+            text-align: center;
+        }
+
+        .download-section h3 {
+            color: #1976d2;
+            margin-bottom: 10px;
+        }
+
+        .zoom-controls {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: white;
+            border-radius: 50%;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+            display: flex;
+            flex-direction: column;
+            gap: 0;
+            overflow: hidden;
+        }
+
+        .zoom-btn {
+            width: 44px;
+            height: 44px;
+            border: none;
+            background: white;
+            cursor: pointer;
+            font-size: 1.2em;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background 0.3s;
+            color: #667eea;
+        }
+
+        .zoom-btn:hover {
+            background: #f0f0f0;
+        }
+
+        .zoom-btn:active {
+            background: #e8e8e8;
+        }
+
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 1.8em;
+            }
+
+            .header {
+                padding: 30px 20px;
+            }
+
+            .content {
+                padding: 20px;
+            }
+
+            .diagram-container {
+                padding: 15px;
+                margin: 20px 0;
+            }
+
+            .zoom-controls {
+                bottom: 20px;
+                right: 20px;
+            }
+        }
+
+        @media print {
+            body {
+                background: white;
+            }
+
+            .controls, .zoom-controls, .download-section {
+                display: none;
+            }
+
+            .container {
+                box-shadow: none;
+                border-radius: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <h1>🏗️ Arquitetura E-Commerce</h1>
+            <p><strong>NutriiFormulas</strong></p>
+            <p>Sistema de Gerenciamento de Fórmulas Nutricionais</p>
+            <div class="version">
+                <p>Versão 1.0 | Data: 20 de fevereiro de 2026 | Status: ✅ Funcional</p>
+            </div>
+        </div>
+
+        <!-- Content -->
+        <div class="content">
+            <!-- Info Section -->
+            <div class="info-section">
+                <h2>📋 Sobre o Diagrama</h2>
+                <p>Este diagrama representa o modelo de dados do sistema e-commerce NutriiFormulas, incluindo todas as entidades, seus atributos e os relacionamentos entre elas. O diagrama utiliza a notação Chen para Entidade-Relacionamento (ER).</p>
+            </div>
+
+            <!-- Controles -->
+            <div class="controls">
+                <button class="btn btn-primary" onclick="fullscreen()">🖥️ Tela Cheia</button>
+                <button class="btn btn-primary" onclick="downloadDiagram()">⬇️ Baixar (SVG)</button>
+                <button class="btn btn-secondary" onclick="printDiagram()">🖨️ Imprimir</button>
+                <button class="btn btn-secondary" onclick="refreshPage()">🔄 Recarregar</button>
+            </div>
+
+            <!-- Download Info -->
+            <div class="download-section">
+                <h3>💾 Como Salvar o Diagrama?</h3>
+                <p>Use os botões acima para baixar em SVG (melhor qualidade) ou imprimir como PDF</p>
+            </div>
+
+            <!-- Diagram -->
+            <div class="diagram-container">
+                <div class="mermaid">
+erDiagram
+    USER_CLIENTE ||--o{ PEDIDO : realiza
+    USER_CLIENTE ||--|| CARRINHO : possui
+    CARRINHO ||--o{ ITEMCARRINHO : contem
+    ITEMCARRINHO }o--|| PRODUTO : adiciona
+    PEDIDO ||--o{ ITEMPEDIDO : contem
+    ITEMPEDIDO }o--|| PRODUTO : inclui
+    PEDIDO ||--o{ PAGAMENTO : gera
+    CATEGORIA ||--o{ PRODUTO : classifica
+
+    USER_CLIENTE {
+        long id PK
+        string nomeCompleto
+        string cpf
+        string email
+        string senha
+        string foneWhatsapp
+        boolean ativo
+        date dataCadastro
+        string pais
+        string estado
+        string cidade
+        string bairro
+        string cep
+        string rua
+        string numero
+        string complemento
+    }
+
+    PEDIDO {
+        long id PK
+        long cliente_id FK
+        date dataPedido
+        string status
+        double valorTotal
+        string enderecoEntrega
+    }
+
+    ITEMCARRINHO {
+        long id PK
+        long carrinho_id FK
+        long produto_id FK
+        int quantidade
+        double precoUnitario
+    }
+
+    ITEMPEDIDO {
+        long id PK
+        long pedido_id FK
+        long produto_id FK
+        int quantidade
+        double precoPago
+    }
+
+    PAGAMENTO {
+        long id PK
+        long pedido_id FK
+        string tipo
+        string status
+        datetime dataPagamento
+    }
+
+    PRODUTO {
+        long id PK
+        long categoria_id FK
+        string nome
+        string descricao
+        string codigoBarras
+        boolean disponivel
+        double precoCompra
+        double precoVenda
+        int qtdEstoque
+        double peso
+        string marca
+        date dataValidade
+        string alergicos
+    }
+
+    CATEGORIA {
+        long id PK
+        string nome
+        string descricao
+    }
+
+    CARRINHO {
+        long id PK
+        long cliente_id FK
+        datetime dataAtualizacao
+    }
+                </div>
+            </div>
+
+            <!-- Legend -->
+            <div class="info-section">
+                <h2>📖 Legenda do Diagrama</h2>
+                <div class="legend">
+                    <div class="legend-item">
+                        <strong>||--o{</strong>
+                        <p>Um-para-Muitos (1:N)</p>
+                    </div>
+                    <div class="legend-item">
+                        <strong>||--|{</strong>
+                        <p>Um-para-Um (1:1)</p>
+                    </div>
+                    <div class="legend-item">
+                        <strong>}o--||</strong>
+                        <p>Muitos-para-Um (N:1)</p>
+                    </div>
+                    <div class="legend-item">
+                        <strong>PK</strong>
+                        <p>Primary Key (Chave Primária)</p>
+                    </div>
+                    <div class="legend-item">
+                        <strong>FK</strong>
+                        <p>Foreign Key (Chave Estrangeira)</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Entities Overview -->
+            <div class="info-section">
+                <h2>🗂️ Visão Geral das Entidades</h2>
+            </div>
+
+            <div class="entities-grid">
+                <div class="entity-card">
+                    <h3>👤 USER_CLIENTE</h3>
+                    <p><strong>Responsabilidade:</strong> Armazenar informações de clientes</p>
+                    <p><strong>Relacionamentos:</strong> 1-1 Carrinho, 1-N Pedidos</p>
+                </div>
+
+                <div class="entity-card">
+                    <h3>🛒 CARRINHO</h3>
+                    <p><strong>Responsabilidade:</strong> Itens selecionados antes finalizar compra</p>
+                    <p><strong>Relacionamentos:</strong> 1-1 Cliente, 1-N ItemCarrinho</p>
+                </div>
+
+                <div class="entity-card">
+                    <h3>📦 ITEMCARRINHO</h3>
+                    <p><strong>Responsabilidade:</strong> Produto individual no carrinho</p>
+                    <p><strong>Relacionamentos:</strong> N-1 Carrinho, N-1 Produto</p>
+                </div>
+
+                <div class="entity-card">
+                    <h3>📋 PEDIDO</h3>
+                    <p><strong>Responsabilidade:</strong> Compra finalizada pelo cliente</p>
+                    <p><strong>Relacionamentos:</strong> N-1 Cliente, 1-N ItemPedido, 1-N Pagamento</p>
+                </div>
+
+                <div class="entity-card">
+                    <h3>📦 ITEMPEDIDO</h3>
+                    <p><strong>Responsabilidade:</strong> Produto individual em um pedido</p>
+                    <p><strong>Relacionamentos:</strong> N-1 Pedido, N-1 Produto</p>
+                </div>
+
+                <div class="entity-card">
+                    <h3>💳 PAGAMENTO</h3>
+                    <p><strong>Responsabilidade:</strong> Registro de transação financeira</p>
+                    <p><strong>Relacionamentos:</strong> N-1 Pedido</p>
+                </div>
+
+                <div class="entity-card">
+                    <h3>🏷️ CATEGORIA</h3>
+                    <p><strong>Responsabilidade:</strong> Agrupar produtos em categorias</p>
+                    <p><strong>Relacionamentos:</strong> 1-N Produtos</p>
+                </div>
+
+                <div class="entity-card">
+                    <h3>🥤 PRODUTO</h3>
+                    <p><strong>Responsabilidade:</strong> Fórmulas nutricionais disponíveis</p>
+                    <p><strong>Relacionamentos:</strong> N-1 Categoria, referenciado por ItemCarrinho e ItemPedido</p>
+                </div>
+            </div>
+
+            <!-- Endpoints -->
+            <div class="info-section">
+                <h2>🔌 Endpoints REST Disponíveis</h2>
+                <div class="endpoints">
+                    <div class="endpoint-list">
+                        <div class="endpoint-item">GET /clientes</div>
+                        <div class="endpoint-item">POST /clientes</div>
+                        <div class="endpoint-item">PUT /clientes/{id}</div>
+                        <div class="endpoint-item">DELETE /clientes/{id}</div>
+                        
+                        <div class="endpoint-item">GET /produtos</div>
+                        <div class="endpoint-item">POST /produtos</div>
+                        <div class="endpoint-item">PUT /produtos/{id}</div>
+                        <div class="endpoint-item">DELETE /produtos/{id}</div>
+                        
+                        <div class="endpoint-item">GET /categorias</div>
+                        <div class="endpoint-item">POST /categorias</div>
+                        <div class="endpoint-item">PUT /categorias/{id}</div>
+                        <div class="endpoint-item">DELETE /categorias/{id}</div>
+                        
+                        <div class="endpoint-item">GET /carrinhos</div>
+                        <div class="endpoint-item">POST /carrinhos</div>
+                        <div class="endpoint-item">PUT /carrinhos/{id}</div>
+                        <div class="endpoint-item">DELETE /carrinhos/{id}</div>
+                        
+                        <div class="endpoint-item">GET /itens-carrinho</div>
+                        <div class="endpoint-item">POST /itens-carrinho</div>
+                        <div class="endpoint-item">PUT /itens-carrinho/{id}</div>
+                        <div class="endpoint-item">DELETE /itens-carrinho/{id}</div>
+                        
+                        <div class="endpoint-item">GET /pedidos</div>
+                        <div class="endpoint-item">GET /pedidos/cliente/{clienteId}</div>
+                        <div class="endpoint-item">POST /pedidos</div>
+                        <div class="endpoint-item">PUT /pedidos/{id}</div>
+                        <div class="endpoint-item">DELETE /pedidos/{id}</div>
+                        
+                        <div class="endpoint-item">GET /itens-pedido</div>
+                        <div class="endpoint-item">POST /itens-pedido</div>
+                        <div class="endpoint-item">PUT /itens-pedido/{id}</div>
+                        <div class="endpoint-item">DELETE /itens-pedido/{id}</div>
+                        
+                        <div class="endpoint-item">GET /pagamentos</div>
+                        <div class="endpoint-item">POST /pagamentos</div>
+                        <div class="endpoint-item">PUT /pagamentos/{id}</div>
+                        <div class="endpoint-item">DELETE /pagamentos/{id}</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <div class="footer">
+            <p>📁 Arquivo: <code>docs/architecture/ER_DIAGRAM_VISUAL.html</code></p>
+            <p>🔗 Projeto: <strong>NutriiFormulas</strong> | Versão: 1.0 | Status: ✅ Funcional</p>
+            <p>Diagrama gerado com <strong>Mermaid.js</strong> | Última atualização: 20 de fevereiro de 2026</p>
+        </div>
+    </div>
+
+    <!-- Zoom Controls -->
+    <div class="zoom-controls">
+        <button class="zoom-btn" onclick="zoomIn()" title="Zoom In">🔍+</button>
+        <button class="zoom-btn" onclick="zoomOut()" title="Zoom Out">🔍−</button>
+    </div>
+
+    <script>
+        // Inicializar Mermaid
+        mermaid.initialize({ 
+            startOnLoad: true, 
+            theme: 'default',
+            securityLevel: 'loose'
+        });
+        mermaid.contentLoaded();
+
+        let currentZoom = 1;
+
+        function zoomIn() {
+            currentZoom += 0.1;
+            updateZoom();
+        }
+
+        function zoomOut() {
+            if (currentZoom > 0.5) {
+                currentZoom -= 0.1;
+                updateZoom();
+            }
+        }
+
+        function updateZoom() {
+            const diagramContainer = document.querySelector('.diagram-container .mermaid');
+            if (diagramContainer) {
+                diagramContainer.style.transform = `scale(${currentZoom})`;
+                diagramContainer.style.transformOrigin = 'top center';
+            }
+        }
+
+        function fullscreen() {
+            const element = document.querySelector('.diagram-container');
+            if (element.requestFullscreen) {
+                element.requestFullscreen();
+            } else if (element.webkitRequestFullscreen) {
+                element.webkitRequestFullscreen();
+            } else if (element.mozRequestFullScreen) {
+                element.mozRequestFullScreen();
+            } else if (element.msRequestFullscreen) {
+                element.msRequestFullscreen();
+            }
+        }
+
+        function downloadDiagram() {
+            const svg = document.querySelector('.diagram-container .mermaid svg');
+            if (svg) {
+                const serializer = new XMLSerializer();
+                const svgString = serializer.serializeToString(svg);
+                const blob = new Blob([svgString], { type: 'image/svg+xml' });
+                const url = URL.createObjectURL(blob);
+                const link = document.createElement('a');
+                link.href = url;
+                link.download = 'nutrii_formulas_arquitetura.svg';
+                link.click();
+                URL.revokeObjectURL(url);
+            }
+        }
+
+        function printDiagram() {
+            window.print();
+        }
+
+        function refreshPage() {
+            location.reload();
+        }
+
+        // Inicializar zoom
+        updateZoom();
+    </script>
+</body>
+</html>
